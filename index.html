@@ -1,0 +1,694 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For MUMU ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Georgia, serif;
+    background: #fff7f8;
+    color: #633c50;
+    overflow-x: hidden;
+}
+
+button {
+    cursor: pointer;
+    font-family: inherit;
+}
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(255,247,248,.94);
+    backdrop-filter: blur(10px);
+    padding: 17px 10px;
+    text-align: center;
+    border-bottom: 1px solid #f4dce5;
+}
+
+nav a {
+    color: #a34d72;
+    text-decoration: none;
+    margin: 0 12px;
+    font-size: 13px;
+}
+
+nav a:hover {
+    color: #e65d91;
+}
+
+.hero {
+    min-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px 20px;
+    background: linear-gradient(145deg,#ffe3ed,#fff3f5,#fce8ff);
+    position: relative;
+}
+
+.hero .flower {
+    font-size: 65px;
+    animation: float 3s ease-in-out infinite;
+}
+
+.hero h1 {
+    font-size: clamp(45px,9vw,85px);
+    color: #b64e79;
+    margin: 20px 0;
+    letter-spacing: 3px;
+}
+
+.hero h2 {
+    font-size: 21px;
+    font-weight: normal;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    max-width: 480px;
+    line-height: 1.9;
+}
+
+.main-btn {
+    margin-top: 30px;
+    background: #c75d87;
+    color: white;
+    border: none;
+    border-radius: 35px;
+    padding: 15px 30px;
+    font-size: 16px;
+    transition: .3s;
+}
+
+.main-btn:hover {
+    background: #a53f6b;
+    transform: scale(1.06);
+}
+
+section {
+    padding: 85px 20px;
+    text-align: center;
+    scroll-margin-top: 60px;
+}
+
+.section-title {
+    font-size: 36px;
+    color: #b64e79;
+    margin-bottom: 15px;
+}
+
+.subtitle {
+    color: #997487;
+    line-height: 1.8;
+    margin-bottom: 40px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 22px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.card {
+    background: white;
+    padding: 30px 22px;
+    border-radius: 22px;
+    box-shadow: 0 8px 25px #e9bdce45;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+}
+
+.card .emoji {
+    font-size: 45px;
+    margin-bottom: 18px;
+}
+
+.card h3 {
+    color: #b64e79;
+    margin-bottom: 12px;
+}
+
+.card p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #896b7a;
+}
+
+.reasons {
+    background: #fff0f4;
+}
+
+.reveal-btn {
+    border: 1px solid #e5a4bc;
+    background: #fff9fb;
+    color: #a34d72;
+    border-radius: 25px;
+    padding: 11px 20px;
+    margin-top: 18px;
+    font-size: 14px;
+}
+
+.reveal-text {
+    display: none;
+    margin-top: 18px;
+    line-height: 1.7;
+    color: #b64e79;
+}
+
+.interests {
+    background: linear-gradient(140deg,#fff7f8,#fceafa);
+}
+
+.love-note {
+    max-width: 650px;
+    margin: auto;
+    background: white;
+    padding: 40px 30px;
+    border-radius: 25px;
+    box-shadow: 0 10px 35px #e9bdce50;
+    line-height: 2;
+    text-align: left;
+}
+
+.love-note h2 {
+    text-align: center;
+    color: #b64e79;
+    margin-bottom: 25px;
+}
+
+.signature {
+    text-align: right;
+    color: #b64e79;
+    margin-top: 25px;
+    font-size: 20px;
+}
+
+.question {
+    background: #ffeaf1;
+}
+
+.question h2 {
+    font-size: 30px;
+    margin-bottom: 20px;
+    color: #b64e79;
+}
+
+.answer-btn {
+    background: #c75d87;
+    color: white;
+    border: none;
+    padding: 13px 27px;
+    border-radius: 25px;
+    margin: 10px;
+    font-size: 16px;
+}
+
+#answer {
+    margin-top: 25px;
+    font-size: 21px;
+    color: #b64e79;
+    line-height: 1.8;
+}
+
+.final {
+    background: linear-gradient(140deg,#eeb6ce,#f8dce9);
+    color: #763d59;
+    padding: 90px 20px;
+}
+
+.final h1 {
+    font-size: clamp(35px,7vw,60px);
+    margin-bottom: 25px;
+}
+
+footer {
+    padding: 25px;
+    text-align: center;
+    font-size: 13px;
+    color: #a67b90;
+}
+
+.floating-heart {
+    position: fixed;
+    bottom: -30px;
+    pointer-events: none;
+    z-index: 20;
+    animation: rise 6s linear forwards;
+}
+
+@keyframes rise {
+    to {
+        transform: translateY(-110vh) rotate(35deg);
+        opacity: 0;
+    }
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+@media(max-width:600px) {
+    nav a {
+        margin: 0 5px;
+        font-size: 11px;
+    }
+
+    section {
+        padding: 65px 17px;
+    }
+
+    .section-title {
+        font-size: 29px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <a href="#home">HOME</a>
+    <a href="#reasons">LOVE</a>
+    <a href="#interests">HER WORLD</a>
+    <a href="#letter">LETTER</a>
+    <a href="#question">SURPRISE</a>
+</nav>
+
+<!-- HERO -->
+
+<div class="hero" id="home">
+
+    <div class="flower">🌷</div>
+
+    <p>A LITTLE SOMETHING FOR SOMEONE SPECIAL</p>
+
+    <h1>MUMU ❤️</h1>
+
+    <h2>My favourite girl in this entire universe.</h2>
+
+    <p>
+        Some people make the world more beautiful
+        just by being in it. You are that person for me.
+        This little corner of the internet belongs to you.
+    </p>
+
+    <button class="main-btn"
+    onclick="document.getElementById('reasons').scrollIntoView()">
+        Open Your Little Surprise 💌
+    </button>
+
+    <p style="margin-top:35px">♡ Made with love, just for you ♡</p>
+
+</div>
+
+<!-- REASONS -->
+
+<section class="reasons" id="reasons">
+
+    <h2 class="section-title">Why You're So Special 💗</h2>
+
+    <p class="subtitle">
+        Five little reminders of why you're my favourite person.
+    </p>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="emoji">🌸</div>
+            <h3>Your Beautiful Soul</h3>
+            <p>There is something special about the way you make everything feel beautiful.</p>
+            <button class="reveal-btn" onclick="reveal(this)">
+                Read more
+            </button>
+            <p class="reveal-text">You are one of a kind, Mumu. Never forget that. ❤️</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🥹</div>
+            <h3>Your Smile</h3>
+            <p>One smile from you can turn an ordinary day into something memorable.</p>
+            <button class="reveal-btn" onclick="reveal(this)">
+                Read more
+            </button>
+            <p class="reveal-text">Please keep smiling. It's one of my favourite things in the world.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🎨</div>
+            <h3>Your Creativity</h3>
+            <p>I love the artistic little world inside your imagination.</p>
+            <button class="reveal-btn" onclick="reveal(this)">
+                Read more
+            </button>
+            <p class="reveal-text">You make the world look like a prettier canvas.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🧸</div>
+            <h3>Your Cuteness</h3>
+            <p>Honestly, sometimes you're just too cute to handle.</p>
+            <button class="reveal-btn" onclick="reveal(this)">
+                Read more
+            </button>
+            <p class="reveal-text">Even your little dramas are part of what makes you special.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">❤️</div>
+            <h3>Simply You</h3>
+            <p>I don't need a list of reasons to love you.</p>
+            <button class="reveal-btn" onclick="reveal(this)">
+                Read more
+            </button>
+            <p class="reveal-text">You being you is already my favourite reason.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- HER INTERESTS -->
+
+<section class="interests" id="interests">
+
+    <h2 class="section-title">Welcome to Mumu's World 🌷</h2>
+
+    <p class="subtitle">
+        A little world inspired by all the things you love.
+    </p>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="emoji">🎨</div>
+            <h3>The Little Artist</h3>
+            <p>
+                A creative mind, a beautiful imagination
+                and a heart that sees beauty in little things.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">💐</div>
+            <h3>Flower Lover</h3>
+            <p>
+                If flowers could describe someone,
+                every beautiful flower would remind me of you.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🎂</div>
+            <h3>Cake Lover</h3>
+            <p>
+                Life is sweeter with cakes,
+                but somehow it's even sweeter with you.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">✈️</div>
+            <h3>The Little Explorer</h3>
+            <p>
+                New places, beautiful sunsets and endless adventures.
+                I hope you get to see every place your heart dreams of.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- DREAM DATE -->
+
+<section>
+
+    <h2 class="section-title">Our Dream Date? 💕</h2>
+
+    <p class="subtitle">
+        Pick the adventure you would love the most!
+    </p>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="emoji">🌷</div>
+            <h3>Flower Garden</h3>
+            <button class="reveal-btn"
+            onclick="choose('A beautiful flower garden date with my favourite girl! 💐')">
+                Choose this
+            </button>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🍰</div>
+            <h3>Cake Date</h3>
+            <button class="reveal-btn"
+            onclick="choose('Cake, coffee and spending hours with you! 🍰')">
+                Choose this
+            </button>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🎨</div>
+            <h3>Art Date</h3>
+            <button class="reveal-btn"
+            onclick="choose('Painting together and making a beautiful mess! 🎨')">
+                Choose this
+            </button>
+        </div>
+
+        <div class="card">
+            <div class="emoji">✈️</div>
+            <h3>Travel Date</h3>
+            <button class="reveal-btn"
+            onclick="choose('Exploring a beautiful new place together! 🌍')">
+                Choose this
+            </button>
+        </div>
+
+    </div>
+
+    <h3 id="dateChoice" style="margin-top:30px;color:#b64e79">
+        Waiting for your choice, Mumu... 💗
+    </h3>
+
+</section>
+
+<!-- LOVE LETTER -->
+
+<section class="reasons" id="letter">
+
+    <h2 class="section-title">A Letter For You 💌</h2>
+
+    <p class="subtitle">Something I want you to know.</p>
+
+    <div class="love-note">
+
+        <h2>Dear MUMU, 🌷</h2>
+
+        <p>
+            I don't know if I can ever find the perfect words
+            to explain how special you are to me.
+        </p>
+
+        <p>
+            I love how you enjoy art, how flowers make you happy,
+            how cakes can make your day sweeter and how your
+            heart always dreams of exploring new places.
+        </p>
+
+        <p>
+            I hope life gives you a million reasons to smile.
+            I hope you get to visit every place on your travel
+            wishlist, eat all the cakes you want and receive
+            more flowers than you can count.
+        </p>
+
+        <p>
+            And whenever life gets difficult, I hope you remember
+            that you are loved, appreciated and incredibly special.
+        </p>
+
+        <p>
+            I don't need a perfect fairytale.
+            I just want beautiful memories, silly moments,
+            little adventures and a thousand more reasons
+            to make you smile.
+        </p>
+
+        <p class="signature">
+            Forever your biggest admirer. ❤️
+        </p>
+
+    </div>
+
+</section>
+
+<!-- INTERACTIVE QUESTION -->
+
+<section class="question" id="question">
+
+    <div style="font-size:55px">🥺💗</div>
+
+    <h2>Mumu, one last question...</h2>
+
+    <p class="subtitle">
+        Will you promise to keep smiling and being your
+        adorable self forever?
+    </p>
+
+    <button class="answer-btn"
+    onclick="answer('YES')">
+        YESSS! 💗
+    </button>
+
+    <button class="answer-btn"
+    onclick="answer('ALWAYS')">
+        ALWAYS! 🥹
+    </button>
+
+    <div id="answer"></div>
+
+</section>
+
+<!-- FINAL -->
+
+<div class="final">
+
+    <center>
+
+        <div style="font-size:65px">💐</div>
+
+        <h1>You're My Favourite, MUMU.</h1>
+
+        <p style="font-size:18px;line-height:2">
+            Among billions of people,
+            you're the one who makes my little world special.
+        </p>
+
+        <br>
+
+        <h2>I LOVE YOU. ❤️</h2>
+
+        <p style="margin-top:25px">
+            This page may end, but my affection for you doesn't.
+        </p>
+
+        <br>
+
+        <button class="main-btn"
+        onclick="celebrate()">
+            One Last Surprise 🎁
+        </button>
+
+        <h2 id="finalMessage" style="margin-top:30px"></h2>
+
+    </center>
+
+</div>
+
+<footer>
+    Made with ♡ especially for MUMU.
+    <br><br>
+    You deserve all the flowers in the world. 🌷
+</footer>
+
+<script>
+
+function reveal(button) {
+
+    let text = button.nextElementSibling;
+
+    if(text.style.display === "block") {
+        text.style.display = "none";
+        button.innerText = "Read more";
+    } else {
+        text.style.display = "block";
+        button.innerText = "Hide message";
+    }
+
+}
+
+function choose(message) {
+    document.getElementById("dateChoice").innerText = message;
+}
+
+function answer(choice) {
+
+    let message = choice === "YES"
+        ? "YAYYYYY! 🥹❤️ That's all I ever wanted!"
+        : "PROMISE ACCEPTED! 💗 Now keep that beautiful smile forever!";
+
+    document.getElementById("answer").innerHTML =
+        "<h2>" + message + "</h2>" +
+        "<p>Sending you a million hugs and kisses! 💋</p>";
+
+    for(let i=0; i<15; i++) {
+        createHeart();
+    }
+
+}
+
+function createHeart() {
+
+    let heart = document.createElement("div");
+
+    heart.className = "floating-heart";
+
+    let symbols = ["❤️","💗","💕","🌸","💐","✨"];
+
+    heart.innerHTML = symbols[
+        Math.floor(Math.random()*symbols.length)
+    ];
+
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.fontSize = (18+Math.random()*25) + "px";
+    heart.style.animationDuration = (4+Math.random()*4) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(),8000);
+
+}
+
+function celebrate() {
+
+    document.getElementById("finalMessage").innerHTML =
+        "MUMU, YOU ARE MY FAVOURITE LITTLE UNIVERSE! 🌎❤️<br><br>" +
+        "Here's to flowers, cakes, art, adventures and us. 💐";
+
+    for(let i=0; i<35; i++) {
+        setTimeout(createHeart,i*100);
+    }
+
+}
+
+setInterval(createHeart,1800);
+
+</script>
+
+</body>
+</html>
